@@ -1,0 +1,110 @@
+
+🔍  בדיקת תנאי מוקדמים — נציגים אחראיים מקושרים לעסקים:
+  ✅  [taagid] "עסק אוטומציה 251תאגיד שפיות 5037" — יש נציג אחראי
+  ✅  [lo_taagid] "עסק אוטומציה 224" — יש נציג אחראי
+  ✅  [rp_taagid] "עסק אוטומציה 238בדיקת תווים" — יש נציג אחראי
+  ✅  [taagid_naot] "עסק אוטומציה 223" — יש נציג אחראי
+
+✅  כל תנאי המוקדמים תקינים.
+
+◇ injected env (7) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+
+Running 137 tests using 4 workers
+
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+  ✘    4 [chromium] › Tests\04_change-activity-business.spec.js:45:5 › בדיקות פרטי עסק - שינוי פעילות › שינוי פעילות עסק ליבואן ומפיץ (3.0m)
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+  ✘    1 [chromium] › Tests\05_proper-production.spec.js:39:5 › בדיקות תנאי ייצור נאותים › הוספת כתובת תנאי ייצור נאותים בודדת (4.0m)
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+  ✘    5 [chromium] › Tests\04_change-activity-business.spec.js:49:5 › בדיקות פרטי עסק - שינוי פעילות › בדיקת שמירה ללא שינוי בפעילות העסק (3.0m)
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+  ✘    6 [chromium] › Tests\05_proper-production.spec.js:47:5 › בדיקות תנאי ייצור נאותים › הוספת ריבוי כתובות תנאי ייצור נאותים (3 כתובות) (4.0m)
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+  ✘    7 [chromium] › Tests\06_edit-business-details.spec.js:43:5 › בדיקות פרטי עסק - עריכת פרטי עסק › עדכון פרטי עסק כולל הרצת כל הולידציות לשדות (3.0m)
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+  ✘    2 [chromium] › Tests\02_dealer-registration.spec.js:77:5 › רישום עוסק בתמרוק › רישום עוסק בתמרוק תאגיד (10.0m)
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+  ✘    8 [chromium] › Tests\07_supervised-employee.spec.js:43:5 › בדיקות עובד ממונה (איש קשר) › עוסק בתמרוק תאגיד - כפתור הוספת עובד ממונה מוצג (3.0m)
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+  ✘    9 [chromium] › Tests\06_edit-business-details.spec.js:47:5 › בדיקות פרטי עסק - עריכת פרטי עסק › עדכון פרטי עסק מהיר ללא ולידציות (3.0m)
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+  ✘   11 [chromium] › Tests\07_supervised-employee.spec.js:52:5 › בדיקות עובד ממונה (איש קשר) › עוסק בתמרוק לא תאגיד - כפתור הוספת עובד ממונה לא מוצג (3.0m)
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+  ✘   12 [chromium] › Tests\08_regulation-item.spec.js:49:5 › בדיקות פריטים - הוספת פריט (RegulationItem) › הוספת פריט רגיל (מסלול בסיסי) (3.0m)
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+  ✘   13 [chromium] › Tests\07_supervised-employee.spec.js:61:5 › בדיקות עובד ממונה (איש קשר) › הוספת עובד ממונה חדש (3.0m)
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+  ✘   14 [chromium] › Tests\08_regulation-item.spec.js:56:5 › בדיקות פריטים - הוספת פריט (RegulationItem) › הוספת פריט נאות (מסלול אירופאי) ללא ולידציות מיותרות (3.0m)
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+  ✘    3 [chromium] › Tests\03_rp-registration.spec.js:73:5 › רישום תאגיד נציג אחראי › הקמת תאגיד נציג אחראי ע"י מנכל (20.0m)
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+  ✘   10 [chromium] › Tests\02_dealer-registration.spec.js:84:5 › רישום עוסק בתמרוק › רישום עוסק בתמרוק תאגיד עם יבואן, יבואן נאות ונציג אחראי (10.0m)
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+  ✘   15 [chromium] › Tests\07_supervised-employee.spec.js:65:5 › בדיקות עובד ממונה (איש קשר) › עריכת פרטי עובד ממונה קיים (3.0m)
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+  ✘   16 [chromium] › Tests\08_regulation-item.spec.js:83:5 › בדיקות פריטים - הוספת פריט (RegulationItem) › הוספת פריט ע"י מנכל ואישור ע"י נציג אחראי (3.0m)
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+  ✘   19 [chromium] › Tests\07_supervised-employee.spec.js:69:5 › בדיקות עובד ממונה (איש קשר) › ניתוק איש קשר (עובד ממונה) (3.0m)
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+  ✘   20 [chromium] › Tests\08_regulation-item.spec.js:103:5 › בדיקות פריטים - הוספת פריט (RegulationItem) › הוספת פריט ע"י מנכל ודחייה ע"י נציג אחראי (3.0m)
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+  ✘   21 [chromium] › Tests\07_supervised-employee.spec.js:73:5 › בדיקות עובד ממונה (איש קשר) › הוספת עובד ממונה - בדיקת תווים מאופשרים + מקסימום תווים ושמירה (3.0m)
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+  ✘   22 [chromium] › Tests\08_regulation-item.spec.js:127:5 › בדיקות פריטים - הוספת פריט (RegulationItem) › הוספת פריט רגיל - בדיקת תווים מאופשרים + מקסימום תווים ושמירה (3.0m)
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+  ✘   18 [chromium] › Tests\02_dealer-registration.spec.js:91:5 › רישום עוסק בתמרוק › רישום עוסק בתמרוק לא תאגיד (10.0m)
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+  ✘   24 [chromium] › Tests\08_regulation-item.spec.js:139:5 › בדיקות פריטים - הוספת פריט (RegulationItem) › הוספת פריט נאות - בדיקת תווים מאופשרים + מקסימום תווים ושמירה (3.0m)
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+  ✘   26 [chromium] › Tests\08_regulation-item.spec.js:152:5 › בדיקות פריטים - הוספת פריט (RegulationItem) › עסק ללא יבואן נאות - אפשרות מסלול אירופי לא מוצגת (3.0m)
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
