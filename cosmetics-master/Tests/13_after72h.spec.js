@@ -24,8 +24,8 @@ test.describe('בדיקות אחרי 72 שעות', () => {
     test.beforeEach(async ({ page }) => {
         env = {
             url: process.env.BASE_URL || 'https://cnpdev.health.gov.il',
-            user: process.env.USER_ID || '322638727',
-            password: process.env.USER_BIRTH_YEAR || '2000',
+            user: process.env.USER_ID || '211802848',
+            password: process.env.USER_BIRTH_YEAR || '2002',
             charNotification: 'W-,ף.ץת43dדA',
         };
 

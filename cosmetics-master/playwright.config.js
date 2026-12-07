@@ -44,6 +44,7 @@ module.exports = defineConfig({
         '**/19_side-effect.spec.js',
         '**/20_missing-scenarios.spec.js',
         '**/21_tipulit-sync.spec.js',
+        '**/13_ItemAndNotificatiion.spec.js',
       ]
     }
   ]

@@ -25,8 +25,8 @@ test.describe('בדיקות פריטים - הוספת פריט (RegulationItem)'
     test.beforeEach(async ({ page }) => {
         env = {
             url: process.env.BASE_URL || 'https://cnpdev.health.gov.il',
-            user: process.env.USER_ID || '322638727',
-            password: process.env.USER_BIRTH_YEAR || '2000',
+            user: process.env.USER_ID || '211802848',
+            password: process.env.USER_BIRTH_YEAR || '2002',
             name: process.env.USER_NAME || 'שפרה הקר'
         };
 
