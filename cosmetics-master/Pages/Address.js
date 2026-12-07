@@ -9,10 +9,10 @@ class AddressPage {
         this.telefon = page.locator('//input[@aria-label="טלפון ראשי"]');
         this.areaCode = page.locator('//input[@placeholder="קידומת"]');
         this.code050 = page.locator('//*[contains(text(), "050")]//..//span');
-        this.doal = page.locator('//*[contains(text(), "דואר אלקטרוני")]//..//..//input');
+        this.doal = page.locator('//input[@aria-label="דואר אלקטרוני"]');
         this.city = page.locator('//input[@aria-label="עיר/יישוב"]');
         this.nameCity = page.locator('//*[contains(text(), "שחר")]//..//span');
-        this.street = page.locator('//*[contains(text(), "רחוב")]//..//..//input');
+        this.street = page.locator('//input[@aria-label="רחוב"]');
         this.nameStreet = page.locator('//span[contains(text(), "הבציר")]');
         this.houseNumber = page.locator('//input[@aria-label="מספר בית"]');
         this.zipCode = page.locator('//input[@aria-label="מיקוד"]');
@@ -24,9 +24,9 @@ class AddressPage {
         this.errorTelefonArea = page.locator('//span[contains(text(), "קידומת לא תקינה")]');
         this.error = page.locator('//*[@class="error-message ng-star-inserted"]');
         this.addressType = page.locator('//input[@aria-label="סוג כתובת"]');
-        this.otherAddress = page.locator('//*[text() = " אחר "]');
-        this.productionSiteAddress = page.locator('//*[text() = " כתובת אתר הייצור "]');
-        this.officeAddress = page.locator('//*[text() = " כתובת משרד "]');
+        this.otherAddress = page.getByRole('option', { name: 'אחר', exact: true });
+        this.productionSiteAddress = page.getByRole('option', { name: 'כתובת אתר הייצור', exact: true });
+        this.officeAddress = page.getByRole('option', { name: 'כתובת משרד', exact: true });
         this.otherAddressType = page.locator('//input[(@aria-label="סוג כתובת")and not(@aria-haspopup="listbox")]');
         this.publicTelefon = page.locator('//*[@formcontrolname="publicationPhone"]//..//input[@aria-label="טלפון ראשי"]');
         this.email = page.locator('//input[@aria-label="דואר אלקטרוני"]');

@@ -117,6 +117,15 @@ class RegulationNotificationPage {
         this.distributionStatusValue = this.page.locator('//mat-option[@ng-reflect-value="1"]');
         this.noContainNano = this.page.locator('//*[text()="לא"]');
         this.containNano = this.page.locator('//*[text()="כן"]');
+        this.nanoExposureDermal = this.page.locator('//input[@aria-label="עורי (Dermal)"]');
+        this.nanoExposureOral = this.page.locator('//input[@aria-label="חלל הפה (Oral)"]');
+        this.nanoExposureInhalation = this.page.locator('//input[@aria-label="שאיפה (Inhalation)"]');
+        this.nanoIsColorYes = this.page.locator('//input[@value="1"]');
+        this.nanoIsColorNo = this.page.locator('//input[@value="2"]');
+        this.nanoChemicalName = this.page.locator('//input[@aria-label="שם כימי"]');
+        this.nanoQuantity = this.page.locator('//input[@aria-label="כמות מוערכת של כל הרכיב ננו בתמרוק שישווק בישראל בכל השנה"]');
+        this.nanoIdentificationMethod = this.page.locator('//mat-select[@aria-label="שיטת זיהוי"]');
+        this.nanoINN = this.page.locator('//span[text()="INN"]');
 
         this.saveSubmit = this.page.locator('//button[@type="submit"]');
         this.dialog = this.page.locator('//div[@role="dialog"]');
@@ -547,7 +556,7 @@ class RegulationNotificationPage {
         await this.phases.click();
         await this.typePhases.click();
         await this.physicochemical.click();
-        await this.typePhysicochemical.waitFor({ state: 'visible', timeout: 1000 }).catch(() => {});
+        await this.typePhysicochemical.waitFor({ state: 'visible', timeout: 1000 }).catch(() => { });
         await this.typePhysicochemical.click();
         await this.Files(false);
         await this.QuantityAndPackaging([v[1]], false);
@@ -618,19 +627,19 @@ class RegulationNotificationPage {
 
     async CreateNotificationMaxValidData(itemName = "") {
         this.log.info("מתחיל יצירת נוטיפיקציה - בדיקת שליחה עם מקסימום תווים מורשים");
-        
+
         // פתיחת הפריט (כנציג אחראי)
         await this.regulationItemPage.OpenItem1("", "", itemName, "פריט רגיל", 'לאישור נציג אחראי', "approve", true);
 
         // יצרן בחו"ל
         await this.overseasManufacturerAbroad.click();
-        
+
         const manufName = this.GenerateMaxCharString(this.env.charManufactor, 200);
         await this.manufacturerName.fill(manufName);
 
         await this.addressType.click();
         await this.otherAddress.click();
-        
+
         const otherAddr = this.GenerateMaxCharString(this.env.charOtherAddress, 400);
         await this.otherAddressType.fill(otherAddr);
 
@@ -684,7 +693,7 @@ class RegulationNotificationPage {
         await this.phases.click();
         await this.typePhases.click();
         await this.physicochemical.click();
-        await this.typePhysicochemical.waitFor({ state: 'visible', timeout: 1000 }).catch(() => {});
+        await this.typePhysicochemical.waitFor({ state: 'visible', timeout: 1000 }).catch(() => { });
         await this.typePhysicochemical.click();
 
         // קבצים
@@ -705,7 +714,7 @@ class RegulationNotificationPage {
 
         // תוקף המוצר
         await this.exp.click();
-        const monthVal = "120"; 
+        const monthVal = "120";
         await this.numOfMonth.fill(monthVal);
 
         await this.frequencyOfUse.click();
@@ -751,8 +760,10 @@ class RegulationNotificationPage {
 
         await this.nextStep.click();
 
+        await web.pause();
         // ננו
-        //await this.noContainNano.click();
+        await this.noContainNano.click();
+        await web.pause();
         await this.saveSubmit.click();
 
         if (await this.sharedUtils.isVisibleSafe(this.manufAddress, 2000)) {
@@ -868,37 +879,37 @@ class RegulationNotificationPage {
 
         const manufAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.manufacturerName, "שם יצרן בחול");
         await this.sharedUtils.CheckMaxLength(this.manufacturerName, 200, "שם יצרן בחול");
-        await this.manufacturerName.fill(this.GenerateMaxCharString(manufAllowed || "A", 200));
+        await this.sharedUtils.SafeFill(this.manufacturerName, this.GenerateMaxCharString(manufAllowed || "A", 200));
 
         await this.addressType.click();
         await this.otherAddress.click();
 
         const otherAddrAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.otherAddressType, "סוג כתובת אחר");
         await this.sharedUtils.CheckMaxLength(this.otherAddressType, 200, "סוג כתובת אחר");
-        await this.otherAddressType.fill(this.GenerateMaxCharString(otherAddrAllowed || "A", 200));
+        await this.sharedUtils.SafeFill(this.otherAddressType, this.GenerateMaxCharString(otherAddrAllowed || "A", 200));
 
         await this.country.click();
         await this.countryName.click();
 
         const cityAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.city, "עיר/ישוב");
         await this.sharedUtils.CheckMaxLength(this.city, 50, "עיר/ישוב");
-        await this.city.fill(this.GenerateMaxCharString(cityAllowed || "A", 50));
+        await this.sharedUtils.SafeFill(this.city, this.GenerateMaxCharString(cityAllowed || "A", 50));
 
         const streetAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.street, "רחוב");
         await this.sharedUtils.CheckMaxLength(this.street, 50, "רחוב");
-        await this.street.fill(this.GenerateMaxCharString(streetAllowed || "A", 50));
+        await this.sharedUtils.SafeFill(this.street, this.GenerateMaxCharString(streetAllowed || "A", 50));
 
         const houseNumAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.houseNum, "מספר בית");
         await this.sharedUtils.CheckMaxLength(this.houseNum, 9, "מספר בית");
-        await this.houseNum.fill(this.GenerateMaxCharString(houseNumAllowed || "1", 9));
+        await this.sharedUtils.SafeFill(this.houseNum, this.GenerateMaxCharString(houseNumAllowed || "1", 9));
 
         const zipCodeAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.zipCode, "מיקוד");
         await this.sharedUtils.CheckMaxLength(this.zipCode, 7, "מיקוד");
-        await this.zipCode.fill(this.GenerateMaxCharString(zipCodeAllowed || "1", 7));
+        await this.sharedUtils.SafeFill(this.zipCode, this.GenerateMaxCharString(zipCodeAllowed || "1", 7));
 
         const addrNotesAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.addressNotes, "הערות לכתובת");
         await this.sharedUtils.CheckMaxLength(this.addressNotes, 200, "הערות לכתובת");
-        await this.addressNotes.fill(this.GenerateMaxCharString(addrNotesAllowed || "A", 200));
+        await this.sharedUtils.SafeFill(this.addressNotes, this.GenerateMaxCharString(addrNotesAllowed || "A", 200));
 
         await this.cosmeticImport.click();
         await this.cosmeticImportValue3.click();
@@ -925,13 +936,13 @@ class RegulationNotificationPage {
 
         const otherSpecialPackAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.otherspecialPack, "אריזה מיוחדת אחר");
         await this.sharedUtils.CheckMaxLength(this.otherspecialPack, 50, "אריזה מיוחדת אחר");
-        await this.otherspecialPack.fill(this.GenerateMaxCharString(otherSpecialPackAllowed || "A", 50));
+        await this.sharedUtils.SafeFill(this.otherspecialPack, this.GenerateMaxCharString(otherSpecialPackAllowed || "A", 50));
 
         // --- שלב 4: תיאור התמרוק ---
         await this.phases.click();
         await this.typePhases.click();
         await this.physicochemical.click();
-        await this.typePhysicochemical.waitFor({ state: 'visible', timeout: 1000 }).catch(() => {});
+        await this.typePhysicochemical.waitFor({ state: 'visible', timeout: 1000 }).catch(() => { });
         await this.typePhysicochemical.click();
 
         // --- שלב 5: קבצים ---
@@ -947,14 +958,14 @@ class RegulationNotificationPage {
         await this.barcodeExists.click();
         const barcodeAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.barcode, "ברקוד");
         await this.sharedUtils.CheckMaxLength(this.barcode, 9, "ברקוד");
-        await this.barcode.fill(this.GenerateMaxCharString(barcodeAllowed || "1", 9));
+        await this.sharedUtils.SafeFill(this.barcode, this.GenerateMaxCharString(barcodeAllowed || "1", 9));
 
         // הוראות שימוש — textarea: תווים + ירידת שורה + מקסימום
         const instrAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.instructionsForUse, "הוראות שימוש");
         const instrNewline = await this.sharedUtils.CheckNewlineAllowed(this.instructionsForUse, "הוראות שימוש");
         await this.sharedUtils.CheckMaxLength(this.instructionsForUse, 4000, "הוראות שימוש");
         const instrBase = this.GenerateMaxCharString(instrAllowed || "A", instrNewline ? 1999 : 4000);
-        await this.instructionsForUse.fill(instrNewline ? instrBase + "\n" + instrBase : instrBase);
+        await this.sharedUtils.SafeFill(this.instructionsForUse, instrNewline ? instrBase + "\n" + instrBase : instrBase);
 
         // --- שלב 7: תוקף ---
         await this.exp.click();
@@ -966,7 +977,7 @@ class RegulationNotificationPage {
         await this.yesShades.click();
         const shadeNameAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.shadesName, "שם הגוון");
         await this.sharedUtils.CheckMaxLength(this.shadesName, 50, "שם הגוון");
-        await this.shadesName.fill(this.GenerateMaxCharString(shadeNameAllowed || "A", 50));
+        await this.sharedUtils.SafeFill(this.shadesName, this.GenerateMaxCharString(shadeNameAllowed || "A", 50));
         await this.filesPage.AtachFile(this.typeFileShades, "Doc1.pdf", "גוון");
         await this.selectColor.click();
         await this.colorWhite.click();
@@ -989,7 +1000,7 @@ class RegulationNotificationPage {
         await this.panelOtherCheckBox.click();
         const otherClaimAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.panelOtherValue, "טענה שיווקית אחרת");
         await this.sharedUtils.CheckMaxLength(this.panelOtherValue, 200, "טענה שיווקית אחרת");
-        await this.panelOtherValue.fill(this.GenerateMaxCharString(otherClaimAllowed || "A", 200));
+        await this.sharedUtils.SafeFill(this.panelOtherValue, this.GenerateMaxCharString(otherClaimAllowed || "A", 200));
 
         // --- שלב 11: אוכלוסיות יעד ---
         await this.populationTitle.click();
@@ -1000,8 +1011,9 @@ class RegulationNotificationPage {
         // --- שלב 12: ננו ושמירה ---
         if (withNano) {
             await this.containNano.click();
-            // TODO: מלאי כאן את שדות הננו
+            await this.NanoDetails();
         } else {
+            console.log("לא נבחר ננו");
             await this.noContainNano.click();
         }
         await this.saveSubmit.click();
@@ -1022,31 +1034,31 @@ class RegulationNotificationPage {
         // --- שלב 1: יצרן בחו"ל ---
         await this.overseasManufacturerAbroad.click();
 
-        const manufNameAllowed    = await this.sharedUtils.CheckCharactersAndGetAllowed(this.manufacturerName,   "שם יצרן בחול");
+        const manufNameAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.manufacturerName, "שם יצרן בחול");
         await this.manufacturerName.fill(manufNameAllowed || "A");
 
         await this.addressType.click();
         await this.otherAddress.click();
 
-        const otherAddrAllowed    = await this.sharedUtils.CheckCharactersAndGetAllowed(this.otherAddressType,   "סוג כתובת אחר");
+        const otherAddrAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.otherAddressType, "סוג כתובת אחר");
         await this.otherAddressType.fill(otherAddrAllowed || "A");
 
         await this.country.click();
         await this.countryName.click();
 
-        const cityAllowed         = await this.sharedUtils.CheckCharactersAndGetAllowed(this.city,               "עיר/ישוב");
+        const cityAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.city, "עיר/ישוב");
         await this.city.fill(cityAllowed || "A");
 
-        const streetAllowed       = await this.sharedUtils.CheckCharactersAndGetAllowed(this.street,             "רחוב");
+        const streetAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.street, "רחוב");
         await this.street.fill(streetAllowed || "A");
 
-        const houseNumAllowed     = await this.sharedUtils.CheckCharactersAndGetAllowed(this.houseNum,           "מספר בית");
+        const houseNumAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.houseNum, "מספר בית");
         await this.houseNum.fill(houseNumAllowed || "1");
 
-        const zipCodeAllowed      = await this.sharedUtils.CheckCharactersAndGetAllowed(this.zipCode,            "מיקוד");
+        const zipCodeAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.zipCode, "מיקוד");
         await this.zipCode.fill(zipCodeAllowed || "1");
 
-        const addrNotesAllowed    = await this.sharedUtils.CheckCharactersAndGetAllowed(this.addressNotes,       "הערות לכתובת");
+        const addrNotesAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.addressNotes, "הערות לכתובת");
         await this.addressNotes.fill(addrNotesAllowed || "A");
 
         await this.cosmeticImport.click();
@@ -1079,7 +1091,7 @@ class RegulationNotificationPage {
         await this.phases.click();
         await this.typePhases.click();
         await this.physicochemical.click();
-        await this.typePhysicochemical.waitFor({ state: 'visible', timeout: 1000 }).catch(() => {});
+        await this.typePhysicochemical.waitFor({ state: 'visible', timeout: 1000 }).catch(() => { });
         await this.typePhysicochemical.click();
 
         // --- שלב 5: קבצים ---
@@ -1097,9 +1109,9 @@ class RegulationNotificationPage {
         await this.barcode.fill(barcodeAllowed || "1");
 
         // הוראות שימוש - שדה textarea ארוך: בודקים גם תווים וגם ירידת שורה
-        const instrAllowed        = await this.sharedUtils.CheckCharactersAndGetAllowed(this.instructionsForUse,  "הוראות שימוש");
-        const instrNewline        = await this.sharedUtils.CheckNewlineAllowed(this.instructionsForUse,           "הוראות שימוש");
-        const instrValue          = instrNewline
+        const instrAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.instructionsForUse, "הוראות שימוש");
+        const instrNewline = await this.sharedUtils.CheckNewlineAllowed(this.instructionsForUse, "הוראות שימוש");
+        const instrValue = instrNewline
             ? (instrAllowed || "A") + "\n" + (instrAllowed || "A")
             : (instrAllowed || "A");
         await this.instructionsForUse.fill(instrValue);
@@ -1112,7 +1124,7 @@ class RegulationNotificationPage {
 
         // --- שלב 8: גוונים ---
         await this.yesShades.click();
-        const shadeNameAllowed    = await this.sharedUtils.CheckCharactersAndGetAllowed(this.shadesName,         "שם הגוון");
+        const shadeNameAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.shadesName, "שם הגוון");
         await this.shadesName.fill(shadeNameAllowed || "A");
         await this.filesPage.AtachFile(this.typeFileShades, "Doc1.pdf", "גוון");
         await this.selectColor.click();
@@ -1134,7 +1146,7 @@ class RegulationNotificationPage {
         // --- שלב 10: טענות שיווקיות ---
         await this.panelOther.click();
         await this.panelOtherCheckBox.click();
-        const otherClaimAllowed   = await this.sharedUtils.CheckCharactersAndGetAllowed(this.panelOtherValue,    "טענה שיווקית אחרת");
+        const otherClaimAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.panelOtherValue, "טענה שיווקית אחרת");
         await this.panelOtherValue.fill(otherClaimAllowed || "A");
 
         // --- שלב 11: אוכלוסיות יעד ---
@@ -1222,7 +1234,7 @@ class RegulationNotificationPage {
         await this.phases.click();
         await this.typePhases.click();
         await this.physicochemical.click();
-        await this.typePhysicochemical.waitFor({ state: 'visible', timeout: 1000 }).catch(() => {});
+        await this.typePhysicochemical.waitFor({ state: 'visible', timeout: 1000 }).catch(() => { });
         await this.typePhysicochemical.click();
         await this.Files(false);
         await this.QuantityAndPackaging([v[1]], false);
@@ -1273,7 +1285,7 @@ class RegulationNotificationPage {
         await this.phases.click();
         await this.typePhases.click();
         await this.physicochemical.click();
-        await this.typePhysicochemical.waitFor({ state: 'visible', timeout: 1000 }).catch(() => {});
+        await this.typePhysicochemical.waitFor({ state: 'visible', timeout: 1000 }).catch(() => { });
         await this.typePhysicochemical.click();
         await this.Files(false);
         await this.QuantityAndPackaging([v[1]], false);
@@ -1323,7 +1335,7 @@ class RegulationNotificationPage {
         await this.phases.click();
         await this.typePhases.click();
         await this.physicochemical.click();
-        await this.typePhysicochemical.waitFor({ state: 'visible', timeout: 1000 }).catch(() => {});
+        await this.typePhysicochemical.waitFor({ state: 'visible', timeout: 1000 }).catch(() => { });
         await this.typePhysicochemical.click();
         await this.Files(false);
 
@@ -1416,6 +1428,18 @@ class RegulationNotificationPage {
         }
     }
 
+    async NanoDetails() {
+        await this.nanoExposureDermal.click();
+        await this.nanoIsColorNo.click();
+        await this.nanoChemicalName.fill("TestChemical");
+        await this.nanoQuantity.fill("100");
+        await this.nanoIdentificationMethod.click();
+        await this.nanoINN.waitFor({ state: 'visible', timeout: 5000 });
+        await this.nanoINN.click();
+        await this.page.keyboard.press('Escape');
+        // TODO: מסמכים
+    }
+
     async CreateNotificationWithNano(itemName = "") {
         const v = await this.ReadValues("sanity.txt");
 
@@ -1444,7 +1468,7 @@ class RegulationNotificationPage {
         await this.phases.click();
         await this.typePhases.click();
         await this.physicochemical.click();
-        await this.typePhysicochemical.waitFor({ state: 'visible', timeout: 1000 }).catch(() => {});
+        await this.typePhysicochemical.waitFor({ state: 'visible', timeout: 1000 }).catch(() => { });
         await this.typePhysicochemical.click();
 
         // קבצים
@@ -1478,9 +1502,7 @@ class RegulationNotificationPage {
 
         // ננו — כן
         await this.containNano.click();
-
-        // TODO: מלאי כאן את שדות הננו
-
+        await this.NanoDetails();
         await this.saveSubmit.click();
 
         if (await this.sharedUtils.isVisibleSafe(this.manufAddress, 2000)) {

@@ -241,7 +241,7 @@ class SharedUtils {
             : locatorOrString).first();
         const x = await this.CharactersFile();
         let bugs = 0;
-        const mail = "@tast.com";
+        const mail = "7@test.com";
 
         for (let i = 0; i < x.length; i++) {
             await loc.clear();
@@ -514,6 +514,10 @@ class SharedUtils {
             this.log.info(err.message);
             return false;
         }
+    }
+    async SafeFill(locator, value) {
+        await locator.clear();
+        await locator.pressSequentially(value, { delay: 0 });
     }
 }
 module.exports = SharedUtils;

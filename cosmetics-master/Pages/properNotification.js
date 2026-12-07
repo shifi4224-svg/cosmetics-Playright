@@ -579,7 +579,7 @@ class ProperNotificationPage {
 
         const manufAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.manufacturerName, "שם יצרן");
         await this.sharedUtils.CheckMaxLength(this.manufacturerName, 50, "שם יצרן");
-        await this.manufacturerName.fill(this.GenerateMaxCharString(manufAllowed, 50));
+        await this.sharedUtils.SafeFill(this.manufacturerName, this.GenerateMaxCharString(manufAllowed, 50));
 
         await this.addressType.click();
         await this.manufacturingType.click();
@@ -588,23 +588,23 @@ class ProperNotificationPage {
 
         const cityAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.city, "עיר/יישוב");
         await this.sharedUtils.CheckMaxLength(this.city, 50, "עיר/יישוב");
-        await this.city.fill(this.GenerateMaxCharString(cityAllowed, 50));
+        await this.sharedUtils.SafeFill(this.city, this.GenerateMaxCharString(cityAllowed, 50));
 
         const streetAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.street, "רחוב");
         await this.sharedUtils.CheckMaxLength(this.street, 50, "רחוב");
-        await this.street.fill(this.GenerateMaxCharString(streetAllowed, 50));
+        await this.sharedUtils.SafeFill(this.street, this.GenerateMaxCharString(streetAllowed, 50));
 
         const buildingAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.buildingNumber, "מספר בית");
         await this.sharedUtils.CheckMaxLength(this.buildingNumber, 50, "מספר בית");
-        await this.buildingNumber.fill(this.GenerateMaxCharString(buildingAllowed, 50));
+        await this.sharedUtils.SafeFill(this.buildingNumber, this.GenerateMaxCharString(buildingAllowed, 50));
 
         const zipAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.zipCode, "מיקוד");
         await this.sharedUtils.CheckMaxLength(this.zipCode, 50, "מיקוד");
-        await this.zipCode.fill(this.GenerateMaxCharString(zipAllowed, 50));
+        await this.sharedUtils.SafeFill(this.zipCode, this.GenerateMaxCharString(zipAllowed, 50));
 
         const addrNotesAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.addressNotes, "הערות לכתובת");
         await this.sharedUtils.CheckMaxLength(this.addressNotes, 50, "הערות לכתובת");
-        await this.addressNotes.fill(this.GenerateMaxCharString(addrNotesAllowed, 50));
+        await this.sharedUtils.SafeFill(this.addressNotes, this.GenerateMaxCharString(addrNotesAllowed, 50));
 
         await this.noFirstQuestion.click();
         await this.noSecondQuestion.click();
@@ -627,8 +627,7 @@ class ProperNotificationPage {
             else { this.log.info(`ℹ️ "${ch}" חסום`); }
         }
         const langCombined = (langAllowed || "A") + multiLangAllowed.join('');
-        await this.languageReferenceCountry.clear();
-        await this.languageReferenceCountry.fill(langCombined.substring(0, 200));
+        await this.sharedUtils.SafeFill(this.languageReferenceCountry, langCombined.substring(0, 200));
 
         await this.nextStep.click();
 
@@ -645,7 +644,7 @@ class ProperNotificationPage {
 
         const cat3Allowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.otherCosmeticCategory3, "קטגוריה 3 אחר");
         await this.sharedUtils.CheckMaxLength(this.otherCosmeticCategory3, 50, "קטגוריה 3 אחר");
-        await this.otherCosmeticCategory3.fill(this.GenerateMaxCharString(cat3Allowed, 50));
+        await this.sharedUtils.SafeFill(this.otherCosmeticCategory3, this.GenerateMaxCharString(cat3Allowed, 50));
 
         await this.numberOfPhases.click();
         await this.phases2.click();
@@ -662,7 +661,7 @@ class ProperNotificationPage {
         const instrNewline = await this.sharedUtils.CheckNewlineAllowed(this.instructions, "הוראות שימוש");
         await this.sharedUtils.CheckMaxLength(this.instructions, 4000, "הוראות שימוש");
         const instrBase = this.GenerateMaxCharString(instrAllowed, instrNewline ? 1999 : 4000);
-        await this.instructions.fill(instrNewline ? instrBase + "\n" + instrBase : instrBase);
+        await this.sharedUtils.SafeFill(this.instructions, instrNewline ? instrBase + "\n" + instrBase : instrBase);
 
         await this.pao.click();
         await this.numberOfMonths.fill("12");
@@ -675,7 +674,7 @@ class ProperNotificationPage {
 
         const transportAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.transportationAndStorage, "הוראות הובלה ואחסנה");
         await this.sharedUtils.CheckMaxLength(this.transportationAndStorage, 50, "הוראות הובלה ואחסנה");
-        await this.transportationAndStorage.fill(this.GenerateMaxCharString(transportAllowed, 50));
+        await this.sharedUtils.SafeFill(this.transportationAndStorage, this.GenerateMaxCharString(transportAllowed, 50));
 
         await this.storageLocation.click();
         await this.page.locator('mat-option').first().waitFor({ state: 'visible', timeout: 5000 });
@@ -688,7 +687,7 @@ class ProperNotificationPage {
         await this.otherCheckbox.click();
         const otherClaimAllowed = await this.sharedUtils.CheckCharactersAndGetAllowed(this.otherMarketingClaim, "טענה שיווקית אחרת");
         await this.sharedUtils.CheckMaxLength(this.otherMarketingClaim, 50, "טענה שיווקית אחרת");
-        await this.otherMarketingClaim.fill(this.GenerateMaxCharString(otherClaimAllowed, 50));
+        await this.sharedUtils.SafeFill(this.otherMarketingClaim, this.GenerateMaxCharString(otherClaimAllowed, 50));
 
         await this.TargetPopulation();
 
@@ -705,7 +704,7 @@ class ProperNotificationPage {
         const reasonNewline = await this.sharedUtils.CheckNewlineAllowed(this.otherReasonText, "סיבת הפסקה אחר");
         await this.sharedUtils.CheckMaxLength(this.otherReasonText, 1000, "סיבת הפסקה אחר");
         const reasonBase = this.GenerateMaxCharString(reasonAllowed, reasonNewline ? 499 : 1000);
-        await this.otherReasonText.fill(reasonNewline ? reasonBase + "\n" + reasonBase : reasonBase);
+        await this.sharedUtils.SafeFill(this.otherReasonText, reasonNewline ? reasonBase + "\n" + reasonBase : reasonBase);
 
         await this.page.waitForTimeout(2000);
         await this.nextStep.click();

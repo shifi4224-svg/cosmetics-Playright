@@ -28,7 +28,7 @@ class DealerPage {
         this.corpurationId = this.page.locator('//*[contains(text(), "ח.פ")]//..//..//input');
         this.errorBusinesId = this.page.locator('//*[contains(text(), "מזהה")]//..//..//..//..//..//..//..//..//*[contains(text(), "שדה חובה")]');
         this.markerBusinessId = this.page.locator('//*[contains(text(), "מזהה")]//..//span[@class="requiredMarker ng-star-inserted"]');
-        this.legalEntity = this.page.locator('//*[contains(text(), "ישות")]//..//..//input');
+        this.legalEntity = this.page.getByRole('combobox', { name: 'ישות משפטית' });
         this.errorLegalEntity = this.page.locator('//*[contains(text(), "ישות")]//..//..//..//..//..//..//..//..//*[contains(text(), "שדה חובה")]');
         this.markerLegalEntity = this.page.locator('//*[contains(text(), "ישות")]//..//span[@class="requiredMarker ng-star-inserted"]');
         this.hP = this.page.locator('//mat-option[@ng-reflect-value="3"]');
@@ -204,9 +204,6 @@ class DealerPage {
             await this.po.pagesDealer.Page1();
         }
 
-        await this.legalEntity.click();
-        await this.authorized.click();
-
         if (flug) {
             await this.sharedUtils.CheckCharacters(this.businessName, "שם העסק", this.charBusinessName);
             await this.sharedUtils.CheckMaxLength(this.businessName, 100, "שם העסק");
@@ -215,6 +212,9 @@ class DealerPage {
         }
 
         await this.businessName.fill(t[1]);
+        await this.legalEntity.waitFor({ state: 'visible', timeout: 10000 });
+        await this.legalEntity.click();
+        await this.authorized.click();
         await this.businessId.fill(t[0]);
         await this.nextStep.click();
         i++;
