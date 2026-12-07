@@ -760,10 +760,10 @@ class RegulationNotificationPage {
 
         await this.nextStep.click();
 
-        await web.pause();
+        await this.page.pause();
         // ננו
         await this.noContainNano.click();
-        await web.pause();
+        await this.page.pause();
         await this.saveSubmit.click();
 
         if (await this.sharedUtils.isVisibleSafe(this.manufAddress, 2000)) {
@@ -1162,10 +1162,7 @@ class RegulationNotificationPage {
 
         // --- שלב 12: ננו ושמירה ---
         await this.noContainNano.click();
-        await this.page.keyboard.press('F12');
-        await this.page.pause();
         await this.saveSubmit.click();
-        await this.page.pause();
 
         if (await this.sharedUtils.isVisibleSafe(this.manufAddress, 2000)) {
             await this.manuftype1.click();

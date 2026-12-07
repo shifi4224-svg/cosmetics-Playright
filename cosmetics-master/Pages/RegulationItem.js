@@ -15,6 +15,7 @@ class RegulationItemPage {
         this.addNew = this.page.locator('//moh-button[@class="addItemBtn"]');
         this.basicRoute = this.page.locator('//mat-radio-button[.//input[@value="basic"]] | //input[@value="basic"]');
         this.europeanRoute = this.page.locator('//mat-radio-button[.//input[@value="european"]] | //input[@value="european"]');
+        this.parallelImportRoute = this.page.locator('//mat-radio-button[.//input[@value="parallel"]] | //input[@value="parallel"]');
         this.hebrewCosmetics = this.page.locator('//input[@aria-label="שם תמרוק בעברית"]');
         this.englishCosmetics = this.page.locator('//input[@aria-label="שם תמרוק באנגלית"]');
         this.business = this.page.locator('//input[@aria-label="עסק/תאגיד"]');
